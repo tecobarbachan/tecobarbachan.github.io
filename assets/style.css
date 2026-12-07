@@ -573,6 +573,70 @@ p.corpo {
   .obras { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
 
+/* ---------- Capa da obra inteira (sem corte) ---------- */
+
+.hero--inteira { height: auto; min-height: 0; max-height: none; }
+
+.hero--inteira .hero__img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 85vh;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.hero--inteira .hero__veu { display: none; }
+
+.hero--inteira .hero__texto {
+  position: static;
+  max-width: none;
+  padding: 20px clamp(20px, 5vw, 48px) 28px;
+}
+
+/* ---------- Foto ampliada (galeria) ---------- */
+
+.galeria a { cursor: zoom-in; }
+
+.ampliada {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(20, 18, 16, 0.92);
+  cursor: zoom-out;
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.ampliada--aberta { opacity: 1; }
+
+.ampliada img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 2px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.ampliada__fechar {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 30px;
+  line-height: 1;
+  color: #fff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  opacity: .8;
+}
+
+.ampliada__fechar:hover { opacity: 1; }
+
 /* ---------- Ajustes para telas estreitas ---------- */
 
 @media (max-width: 600px) {
